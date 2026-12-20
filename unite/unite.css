@@ -127,7 +127,7 @@ table.long tr { break-inside: avoid; page-break-inside: avoid; }
 html{font-size:18px}@media(max-width:600px){html{font-size:17px}}
 body{margin:0;background:#fff;color:var(--ink);font-family:Gelasio,Georgia,serif;line-height:1.6}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header.top{background:#111;color:#fff}header.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:58px;max-width:none}
+header.top{background:#111;color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.25)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:58px;max-width:none}
 .logo{color:#fff;text-decoration:none;font:700 22px Gelasio,serif;letter-spacing:.5px;display:flex;align-items:center;gap:10px}.logo i{width:14px;height:14px;background:var(--red);display:inline-block}
 .kv{color:#fff;font:600 14px Inter,system-ui;border:1px solid #666;padding:8px 12px;text-decoration:none}
 .yol{font:14px Inter,system-ui;color:#666;margin-top:18px}.yol a{color:#666}
