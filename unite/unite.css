@@ -139,5 +139,6 @@ header.top{background:#111;color:#fff}header.top .wrap{display:flex;justify-cont
 .metin h2{font-size:1.3em;margin-top:1.8em}.metin h1{font-size:1.5em}
 .uhead{margin-top:10px}.unum{flex:0 0 auto;height:2.2em !important;width:2.2em !important;font-size:1.6em !important}@media(max-width:600px){.logo{font-size:17px}.kv{font-size:12px;padding:6px 9px}header.top .wrap{min-height:50px}}.utit{font-size:1.6em !important;line-height:1.2}
 @media(max-width:600px){.zincir{flex-direction:column}.zincir .a{width:auto;transform:rotate(90deg);height:1.2em}.tart .c{flex-direction:column}.tart .c>div+div{border-left:none;border-top:1px solid #000}}
+.sb{display:block;scroll-margin-top:70px}
 .sayfa{display:flex;justify-content:space-between;gap:10px;font:600 15px Inter,system-ui;border-top:2px solid #111;padding-top:16px;padding-bottom:30px}.sayfa a{color:var(--red);text-decoration:none}
 footer{border-top:1px solid var(--line);font:13px Inter,system-ui;color:#666;padding:18px 0 40px}
