@@ -1,0 +1,143 @@
+
+
+
+html { font-family: Gelasio,Georgia, serif; font-size: 1.000em; line-height: 1.55; color: #111; }
+body { margin: 0; }
+p { margin: 0 0 0.660em 0; text-align: justify; hyphens: auto; }
+h2 { font-size: 1.132em; margin: 1.321em 0 0.566em; break-after: avoid; }
+h3 { font-size: 1.019em; margin: 0.943em 0 0.377em; break-after: avoid; }
+.pb { break-before: page; }
+.avoid { break-inside: avoid; }
+ul, ol { margin: 0.189em 0 0.660em 0; padding-left: 1.509em; }
+li { margin-bottom: 0.283em; text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 0.566em 0 0.849em; font-size: 0.906em; break-inside: avoid; }
+th { text-align: left; border-bottom: 1px solid #000; padding: 0.283em 0.472em; }
+td { border-bottom: 0.5px solid #999; padding: 0.283em 0.472em; vertical-align: top; }
+.fig { text-align: center; margin: 0.755em 0 0.943em; break-inside: avoid; }
+.fig svg { max-width: 100%; }
+.cap { font-style: italic; font-size: 0.830em; color: #333; text-align: center; margin-top: 0.189em; }
+/* cover */
+/* unit head */
+.uhead { display: flex; align-items: center; gap: 1.132em; padding-bottom: 0.849em; border-bottom: 1px solid #000; margin-bottom: 0.943em; }
+.unum { width: 4.528em; height: 4.528em; border: 1.6px solid #000; font-size: 2.453em; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+.ukis { font-size: 0.755em; letter-spacing: 0.208em; }
+.utit { font-weight: bold; font-size: 1.179em; }
+.usub { font-style: italic; font-size: 0.943em; }
+.open { font-style: italic; }
+.inunit { font-size: 0.849em; border-bottom: 1px solid #000; padding-bottom: 0.660em; margin-bottom: 0.849em; }
+.outcomes { border: 1px solid #000; padding: 0.660em 1.038em; margin: 0.755em 0 1.132em; font-size: 0.925em; break-inside: avoid; }
+.outcomes b { display: block; margin-bottom: 0.189em; }
+/* boxes */
+.tanim { border-left: 2.5px solid #000; padding: 0.094em 0 0.094em 0.849em; margin: 0 0 0.566em 0; }
+.tanim p { margin: 0; }
+.lb { border-left: 2.5px solid #000; padding: 0.094em 0 0.094em 0.849em; margin: 0.755em 0; break-inside: avoid; }
+.lb > p:last-child { margin-bottom: 0; }
+.lb .k { font-weight: bold; font-style: italic; }
+.gercek { border-left: 6px solid #9a9a9a; }
+.sik { border: 1px dashed #000; padding: 0.566em 0.849em; margin: 0.849em 0; break-inside: avoid; }
+.sik p:last-child, .box p:last-child { margin-bottom: 0; }
+.box { border: 1px solid #000; padding: 0.660em 0.943em; margin: 0.849em 0; break-inside: avoid; }
+.boxt { font-weight: bold; letter-spacing: 0.151em; font-size: 0.943em; margin-bottom: 0.377em; }
+.kahraman { border: 1px solid #000; border-top: 4px solid #000; background: #f3f3f3; padding: 0.660em 1.038em; margin: 0.943em 0; break-inside: avoid; }
+.kahraman .kn { font-family: Inter,system-ui; font-weight: bold; font-size: 1.038em; }
+.kahraman .kd { font-size: 0.830em; letter-spacing: 0.047em; margin-bottom: 0.377em; color: #333; }
+.kahraman table { margin: 0.283em 0 0.377em; font-size: 0.868em; background: transparent; }
+.kahraman td { border-bottom: 0.5px solid #bbb; padding: 0.189em 0.377em; }
+.kahraman td:first-child { width: 31%; font-weight: bold; }
+.dogum { border-top: 2.5px solid #000; border-bottom: 2.5px solid #000; padding: 0.566em 0.189em; margin: 0.943em 0; break-inside: avoid; }
+.dogum .boxt { font-family: Inter,system-ui; font-size: 0.802em; letter-spacing: 0.189em; }
+.tr { border: 1px solid #000; border-left: 6px solid #000; padding: 0.566em 0.943em; margin: 0.849em 0; break-inside: avoid; }
+.tart { border: 1px solid #000; margin: 0.943em 0; break-inside: avoid; }
+.tart .h { background: #111; color: #fff; font-family: Inter,system-ui; font-size: 0.802em; letter-spacing: 0.189em; padding: 0.283em 0.849em; }
+.tart .c { display: flex; }
+.tart .c > div { flex: 1; padding: 0.566em 0.849em; font-size: 0.915em; }
+.tart .c > div + div { border-left: 1px solid #000; }
+.tart .f { border-top: 1px solid #000; padding: 0.472em 0.849em; font-size: 0.915em; }
+.tart p { margin-bottom: 0.377em; }
+.zincir { display: flex; align-items: stretch; gap: 0; margin: 0.849em 0 1.038em; break-inside: avoid; font-size: 0.811em; line-height: 1.3; }
+.zincir .z { flex: 1; border: 1px solid #000; padding: 0.377em 0.472em; text-align: center; }
+.zincir .z b { display: block; font-family: Inter,system-ui; font-size: 0.679em; letter-spacing: 0.094em; margin-bottom: 0.189em; }
+.zincir .a { width: 1.226em; display: flex; align-items: center; justify-content: center; font-size: 1.132em; }
+.mulakat { border: 1.5px solid #000; padding: 0.755em 1.038em; margin: 0.943em 0; }
+.mulakat .boxt { font-family: Inter,system-ui; font-size: 0.849em; }
+.mq { font-weight: bold; margin: 0.660em 0 0.189em; break-after: avoid; }
+.ma { margin: 0 0 0.377em 0; }
+.sinav { border: 3px solid #000; padding: 0.755em 1.132em; margin: 0.943em 0; }
+.sinav .boxt { font-family: Inter,system-ui; font-size: 0.896em; text-align: center; border-bottom: 1px solid #000; padding-bottom: 0.377em; margin-bottom: 0.566em; }
+.sinav h4 { margin: 0.566em 0 0.189em; font-size: 0.925em; }
+.sinav ul { margin-top: 0; }
+.sinav li { font-size: 0.915em; }
+.minis { display: flex; justify-content: space-around; margin: 0.377em 0; }
+.minis div { text-align: center; font-size: 0.755em; }
+.story h1 { font-size: 1.415em; margin: 0.189em 0 1.132em; border-bottom: 1px solid #000; padding-bottom: 0.566em; }
+.story .ukis { margin-top: 0.566em; }
+.story p { font-size: 1.019em; line-height: 1.7; }
+.kav { border: 1px solid #000; padding: 0.566em 0.943em; font-size: 0.849em; margin-top: 0.943em; }
+.part { text-align: center; padding-top: 27.20em; }
+.part .p1 { font-size: 0.849em; letter-spacing: 0.283em; }
+.part .p2 { font-family: Inter,system-ui; font-size: 2.264em; letter-spacing: 0.566em; margin-top: 0.566em; }
+.part .p3 { font-style: italic; margin-top: 1.698em; font-size: 0.991em; color: #333; max-width: 38.40em; margin-left: auto; margin-right: auto; text-align: center; }
+.small { font-size: 0.849em; }
+.cast td:first-child { font-weight: bold; width: 28%; }
+/* ===== edition matter ===== */
+.mk { color: #fff; font-size: 0.094em; line-height: 0; }
+h2.pt { margin-top: 0; border-bottom: 1px solid #000; padding-bottom: 0.377em; letter-spacing: 0.094em; }
+.partp { padding-top: 17.60em; }
+.partp .pk { font-family: Inter,system-ui; font-size: 0.943em; letter-spacing: 0.377em; }
+.partp .ptt { font-family: Inter,system-ui; font-weight: bold; font-size: 3.208em; line-height: 1.1; margin: 0.377em 0 0.943em; border-bottom: 3px solid #000; padding-bottom: 0.755em; }
+.partp .pq { font-style: italic; font-size: 1.321em; margin-bottom: 1.132em; }
+.part { padding-top: 19.20em; }
+.part table.pul { width: 38.40em; margin: 2.075em auto 0; font-size: 0.906em; text-align: left; }
+.part table.pul td { border-bottom: 0.5px solid #bbb; padding: 0.236em 0.377em; }
+.part table.pul td:first-child { width: 4.528em; font-weight: bold; }
+.partp .pul li span { display: inline-block; width: 4.906em; font-weight: bold; }
+.zt td { padding: 0.142em 0.377em; } .zt td.y { font-weight: bold; width: 4.151em; } .zt { break-inside: auto; }
+.atl { break-inside: auto; } .atl td { padding: 0.142em 0.377em; } .atl tr.k td { font-weight: bold; padding-top: 0.566em; border-bottom: 1px solid #000; }
+.gal { border-left: 3px solid #000; padding: 0.094em 0 0.094em 0.755em; margin: 0 0 0.755em; break-inside: avoid; font-size: 0.887em; }
+.gal .gn { font-family: Inter,system-ui; font-weight: bold; font-size: 0.906em; }
+.gal .gd { font-size: 0.792em; color: #444; margin-bottom: 0.189em; }
+.gal p { margin: 0 0 0.189em; }
+.cols2 { column-count: 2; column-gap: 1.509em; } .cols3 { column-count: 3; column-gap: 1.132em; }
+.cols2 h3 { break-after: avoid; font-size: 0.925em; margin: 0.566em 0 0.283em; }
+.bq { font-size: 0.868em; margin: 0 0 0.283em; text-align: left; break-inside: avoid; }
+.gl { font-size: 0.849em; margin: 0 0 0.377em; text-align: left; break-inside: avoid; line-height: 1.4; }
+.gu { color: #555; font-size: 0.755em; white-space: nowrap; }
+.gl-l, .dz-l { font-family: Inter,system-ui; font-weight: bold; font-size: 1.038em; margin: 0.566em 0 0.189em; break-after: avoid; }
+.dz { font-size: 0.792em; line-height: 1.35; padding-left: 0.755em; text-indent: -0.755em; break-inside: avoid; }
+.kay { font-size: 0.849em; padding-left: 1.321em; text-indent: -1.321em; margin-bottom: 0.283em; text-align: left; }
+.atl td:first-child { white-space: nowrap; width: 4.340em; }
+.sinav .boxt, .sinav h4 { break-after: avoid; } .sinav .minis { break-inside: avoid; }
+.mulakat .boxt { break-after: avoid; } .ma { orphans: 3; widows: 3; }
+.kisa { text-align: center; font-weight: bold; font-size: 1.000em; margin: 0.472em 0 0.472em; padding: 0.283em 0; border-top: 1px dotted #000; border-bottom: 1px dotted #000; }
+.kisa .kl { font-weight: normal; font-style: italic; font-size: 0.830em; margin-right: 0.566em; }
+table + p.cap { break-before: avoid; }
+
+/* full-bleed cover (Doktor 10:30: kapak tam sayfa) */
+
+table.long { break-inside: auto !important; page-break-inside: auto !important; }
+table.long tr { break-inside: avoid; page-break-inside: avoid; }
+.yer { border: 1.2px solid #000; padding: 0.566em 0.849em 0.660em; margin: 0.755em 0 0.943em; break-inside: avoid; }
+.yer .boxt { font-weight: bold; letter-spacing: 0.142em; font-size: 0.849em; margin-bottom: 0.283em; }
+.yer table { margin: 0.283em 0 0.189em; font-size: 0.811em; }
+.yerfig svg { width: 100%; height: auto; }
+
+/* seri listesi iki sütun (Cilt 8+, liste uzadıkça) */
+
+:root{--ink:#141414;--red:#b8141f;--line:#ddd}
+html{font-size:18px}@media(max-width:600px){html{font-size:17px}}
+body{margin:0;background:#fff;color:var(--ink);font-family:Gelasio,Georgia,serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{background:#111;color:#fff}header.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:58px;max-width:none}
+.logo{color:#fff;text-decoration:none;font:700 22px Gelasio,serif;letter-spacing:.5px;display:flex;align-items:center;gap:10px}.logo i{width:14px;height:14px;background:var(--red);display:inline-block}
+.kv{color:#fff;font:600 14px Inter,system-ui;border:1px solid #666;padding:8px 12px;text-decoration:none}
+.yol{font:14px Inter,system-ui;color:#666;margin-top:18px}.yol a{color:#666}
+.metin{padding-top:8px;padding-bottom:30px;overflow-wrap:anywhere}
+.metin p,.metin li{text-align:left;hyphens:manual}
+.metin .fig svg{max-width:100%;height:auto}
+.metin .fig>div[style]{flex-wrap:wrap}.minis{flex-wrap:wrap;gap:8px}.minis svg{max-width:100%;height:auto}.minis>div{flex:0 1 46%}
+.metin table{display:block;overflow-x:auto;width:auto;max-width:100%}
+.metin h2{font-size:1.3em;margin-top:1.8em}.metin h1{font-size:1.5em}
+.uhead{margin-top:10px}.unum{flex:0 0 auto;height:2.2em !important;width:2.2em !important;font-size:1.6em !important}@media(max-width:600px){.logo{font-size:17px}.kv{font-size:12px;padding:6px 9px}header.top .wrap{min-height:50px}}.utit{font-size:1.6em !important;line-height:1.2}
+@media(max-width:600px){.zincir{flex-direction:column}.zincir .a{width:auto;transform:rotate(90deg);height:1.2em}.tart .c{flex-direction:column}.tart .c>div+div{border-left:none;border-top:1px solid #000}}
+.sayfa{display:flex;justify-content:space-between;gap:10px;font:600 15px Inter,system-ui;border-top:2px solid #111;padding-top:16px;padding-bottom:30px}.sayfa a{color:var(--red);text-decoration:none}
+footer{border-top:1px solid var(--line);font:13px Inter,system-ui;color:#666;padding:18px 0 40px}
