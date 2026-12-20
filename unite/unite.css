@@ -132,7 +132,7 @@ header.top{background:#111;color:#fff}header.top .wrap{display:flex;justify-cont
 .kv{color:#fff;font:600 14px Inter,system-ui;border:1px solid #666;padding:8px 12px;text-decoration:none}
 .yol{font:14px Inter,system-ui;color:#666;margin-top:18px}.yol a{color:#666}
 .metin{padding-top:8px;padding-bottom:30px;overflow-wrap:anywhere}
-.metin p,.metin li{text-align:left;hyphens:manual}
+.metin p,.metin li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}.metin .cap,.metin .kisa,.metin .boxt{text-align:center}
 .metin .fig svg{max-width:100%;height:auto}
 .metin .fig>div[style]{flex-wrap:wrap}.minis{flex-wrap:wrap;gap:8px}.minis svg{max-width:100%;height:auto}.minis>div{flex:0 1 46%}
 .metin table{display:block;overflow-x:auto;width:auto;max-width:100%}
