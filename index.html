@@ -178,7 +178,7 @@ function liste(){
   $('liste').innerHTML=h||'<li>Bu aramaya uyan ünite yok.</li>';
   $('bulunan').textContent=q?`${f.length} ünite`:`${U.length} ünite`;
 }
-function mtn(v,n){let u=0;for(const t of v.toc){const m=t.p<=n&&t.t.match(/^Ünite (\d+)/);if(m)u=+m[1]}const b=$('metin'),h=UM[u];b.hidden=!h;if(h)b.href=UB+h}
+function mtn(v,n){let u=0,f=0;for(const t of v.toc){const m=t.t.match(/^Ünite (\d+)/);if(!m)continue;if(!f)f=+m[1];if(t.p<=n)u=+m[1]}const b=$('metin'),h=UM[u||f];b.hidden=!h;if(h)b.href=UB+h}
 function oku(k,p){
   const i=V.findIndex(v=>v.k===k);if(i<0){location.hash='';return}
   const v=V[i];
