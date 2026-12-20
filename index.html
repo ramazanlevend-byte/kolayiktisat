@@ -83,6 +83,7 @@ footer{background:var(--black);color:#bdbdbd;font-size:14px;padding:24px 0}
 .bar h1 small{display:block;font:500 13px Inter,sans-serif;opacity:.8}
 .bar .btn{background:rgba(0,0,0,.22)}
 .bar .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35);background:transparent}
+.bar #metin{background:#fff;color:var(--c);border-color:#fff}.bar #metin[hidden]{display:none}.bar select{flex:1 1 160px}@media(max-width:600px){.bar .uz{display:none}}
 .bar .btn[disabled]{opacity:.35;cursor:default}
 .bar select{min-height:44px;max-width:min(100%,360px);font:500 15px Inter,sans-serif;padding:0 10px;background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.35)}
 .bar select option{color:#111;background:#fff}
@@ -127,7 +128,7 @@ footer{background:var(--black);color:#bdbdbd;font-size:14px;padding:24px 0}
 </main>
 </div>
 <div id="okur">
-<div class="bar"><div class="wrap"><a class="btn ghost" href="#">Kitaplık</a><h1 id="baslik"></h1><select id="icind" aria-label="İçindekiler"></select><span id="sayac"></span><button class="btn ghost" id="once" type="button">Önceki cilt</button><button class="btn ghost" id="sonra" type="button">Sonraki cilt</button></div></div>
+<div class="bar"><div class="wrap"><a class="btn ghost" href="#">Kitaplık</a><h1 id="baslik"></h1><select id="icind" aria-label="İçindekiler"></select><a class="btn" id="metin" href="#" hidden>Metin<span class="uz"> olarak oku</span></a><span id="sayac"></span><button class="btn ghost" id="once" type="button">Önceki cilt</button><button class="btn ghost" id="sonra" type="button">Sonraki cilt</button></div></div>
 <div class="pages" id="pages"></div>
 <div class="endnav" id="endnav"></div>
 </div>
@@ -166,6 +167,7 @@ function liste(){
   $('liste').innerHTML=h||'<li>Bu aramaya uyan ünite yok.</li>';
   $('bulunan').textContent=q?`${f.length} ünite`:`${U.length} ünite`;
 }
+function mtn(v,n){let u=0;for(const t of v.toc){const m=t.p<=n&&t.t.match(/^Ünite (\d+)/);if(m)u=+m[1]}const b=$('metin'),h=UM[u];b.hidden=!h;if(h)b.href='unite/'+h}
 function oku(k,p){
   const i=V.findIndex(v=>v.k===k);if(i<0){location.hash='';return}
   const v=V[i];
@@ -185,14 +187,14 @@ function oku(k,p){
     $('sonra').onclick=()=>{if(yeni)location.hash=yeni.k};
     $('endnav').innerHTML=(eski?`<a class="btn ghost" href="#${esc(eski.k)}">← ${esc(cn(eski))}</a>`:'')+`<a class="btn" href="#">Kitaplığa dön</a>`+(yeni?`<a class="btn ghost" href="#${esc(yeni.k)}">${esc(cn(yeni))}${yeni.k==='tek'?'':': '+esc(kisa(yeni))} →</a>`:'');
     if(io)io.disconnect();
-    io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const n=+e.target.dataset.n;$('sayac').textContent=`Sayfa ${n} / ${v.n}`;store.set('ki-son',{k:v.k,p:n});let s='1';for(const t of v.toc)if(t.p<=n)s=String(t.p);$('icind').value=s}},{rootMargin:'-45% 0px -45% 0px'});
+    io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const n=+e.target.dataset.n;$('sayac').textContent=`Sayfa ${n} / ${v.n}`;store.set('ki-son',{k:v.k,p:n});let s='1';for(const t of v.toc)if(t.p<=n)s=String(t.p);$('icind').value=s;mtn(v,n)}},{rootMargin:'-45% 0px -45% 0px'});
     document.querySelectorAll('#pages figure').forEach(f=>io.observe(f));
     if(lz)lz.disconnect();
     lz=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const d=e.target;d.style.backgroundImage=`url("${d.dataset.src}")`;lz.unobserve(d)}},{rootMargin:'1200px 0px'});
     document.querySelectorAll('#pages .pg').forEach(d=>lz.observe(d));
   }
   const n=Math.min(Math.max(p||1,1),v.n);
-  $('sayac').textContent=`Sayfa ${n} / ${v.n}`;
+  $('sayac').textContent=`Sayfa ${n} / ${v.n}`;mtn(v,n);
   if(n>1)$('s'+n).scrollIntoView();else scrollTo(0,0);
 }
 $('icind').addEventListener('change',e=>{location.hash=`${akt}-s${e.target.value}`});
