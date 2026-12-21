@@ -30,6 +30,7 @@ header.top{background:var(--black);color:#fff}
 .shelf{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:26px 14px;padding:22px 22px 0;background:var(--card)}
 .shelf a{display:block;transition:transform .15s;padding:0 7px 12px;margin:0 -7px;border-bottom:10px solid #6b5a45}
 .shelf a:hover{transform:translateY(-8px)}
+.shelf a.m16{display:none}
 .shelf img{width:100%;height:auto;display:block;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
 .hero h1{font:700 clamp(34px,5vw,52px)/1.05 Gelasio,Georgia,serif;margin:0 0 14px}
@@ -93,7 +94,7 @@ footer{background:var(--black);color:#bdbdbd;font-size:14px;padding:24px 0}
 .pages .pg{width:100%;aspect-ratio:1080/1528;background-color:#fff;background-repeat:no-repeat;border:1px solid var(--line);box-shadow:0 4px 20px rgba(0,0,0,.12)}
 .pages figcaption{color:var(--mute);font-size:13px;text-align:center;margin-top:6px}
 .endnav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-bottom:40px}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:26px;padding:24px 0 36px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.logo{font-size:26px}.shelf{gap:18px 10px;padding:14px 14px 0}.shelf a{padding:0 5px 8px;margin:0 -5px;border-bottom-width:7px}.bar select{flex:1 1 0;max-width:none}#once,#sonra,.bar h1 small{display:none}.bar h1{flex:1 1 100%;font-size:17px}}
+@media(max-width:760px){.shelf a.m16{display:block}.hero{grid-template-columns:minmax(0,1fr);gap:26px;padding:24px 0 36px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.logo{font-size:26px}.shelf{gap:18px 10px;padding:14px 14px 0}.shelf a{padding:0 5px 8px;margin:0 -5px;border-bottom-width:7px}.bar select{flex:1 1 0;max-width:none}#once,#sonra,.bar h1 small{display:none}.bar h1{flex:1 1 100%;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.ed img,.shelf a{transition:none}}
 .pform{display:grid;gap:12px;max-width:720px}.pform label{font-weight:600}.prow{display:flex;gap:10px;flex-wrap:wrap}.prow input{flex:1 1 240px;min-height:48px;font:16px Inter,sans-serif;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .kvkk{font-weight:400 !important;font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:flex-start}.kvkk input{width:22px;height:22px;flex:none;margin-top:1px}.perr{color:var(--red);margin:0;min-height:1em;font-size:14px}
@@ -160,8 +161,8 @@ const U=CL.flatMap(v=>v.toc.filter(t=>/^Ünite \d+/.test(t.t)).map(t=>({v,n:+t.t
 let akt=null,io=null,lz=null;
 function arsiv(){
   $('okur').style.display='none';$('arsiv').style.display='block';
-function rafSig(){const r=$('raf'),N=Math.min(CL.length,15);if(!r||!N)return;const W=r.clientWidth-(innerWidth<=760?28:44),g=innerWidth<=760?10:14,rg=innerWidth<=760?18:26,ek=innerWidth<=760?15:22,t=r.nextElementSibling,H=Math.max(innerWidth<=760?innerHeight*.75:(t?t.offsetHeight:0),innerWidth<=760?380:460);let c=1;for(;c<N;c++){const w=(W-g*(c-1))/c,R=Math.ceil(N/c),son=N-(R-1)*c;if(R*(w*1.414+ek)+(R-1)*rg<=H*1.35&&(R<2||son*2>=c))break}r.style.setProperty('--cols',c)}
-  rafSig();addEventListener('resize',rafSig);$('raf').innerHTML=CL.slice(0,15).map(v=>`<a href="#${esc(v.k)}" title="${esc(v.ad)}"><img src="k/${esc(v.k)}/kapak.webp" width="420" height="594" alt="${esc(v.ad)} kapağı"></a>`).join('');
+function rafSig(){const r=$('raf'),N=Math.min(CL.length,15);if(innerWidth<=760&&CL.length>=16){r.style.setProperty('--cols',4);return}if(!r||!N)return;const W=r.clientWidth-(innerWidth<=760?28:44),g=innerWidth<=760?10:14,rg=innerWidth<=760?18:26,ek=innerWidth<=760?15:22,t=r.nextElementSibling,H=Math.max(innerWidth<=760?innerHeight*.75:(t?t.offsetHeight:0),innerWidth<=760?380:460);let c=1;for(;c<N;c++){const w=(W-g*(c-1))/c,R=Math.ceil(N/c),son=N-(R-1)*c;if(R*(w*1.414+ek)+(R-1)*rg<=H*1.35&&(R<2||son*2>=c))break}r.style.setProperty('--cols',c)}
+  rafSig();addEventListener('resize',rafSig);$('raf').innerHTML=CL.slice(0,16).map((v,i)=>`<a${i===15?' class="m16"':''} href="#${esc(v.k)}" title="${esc(v.ad)}"><img src="k/${esc(v.k)}/kapak.webp" width="420" height="594" alt="${esc(v.ad)} kapağı"></a>`).join('');
   const sayfa=CL.reduce((a,v)=>a+v.n,0);
   $('nums').innerHTML=[[CL.length,'cilt'],[U.length,'ünite'],[sayfa,'sayfa']].map(([a,b])=>`<div>${a}<span>${b}</span></div>`).join('');
   $('grid').innerHTML=V.map(v=>`<a class="ed" href="#${esc(v.k)}" style="--c:${esc(v.renk)}"><img src="k/${esc(v.k)}/kapak.webp" loading="lazy" width="420" height="594" alt="${esc(v.ad)} kapağı"><span class="k" style="color:${v.k==='tek'?'var(--ink)':esc(v.renk)}">${esc(cn(v))} · ${esc(aralik(v))}</span><b>${esc(v.k==='tek'?'Bütün seri tek kitapta':kisa(v))}</b><span>${v.n} sayfa</span></a>`).join('');
