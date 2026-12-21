@@ -123,6 +123,7 @@ table.long tr { break-inside: avoid; page-break-inside: avoid; }
 
 /* seri listesi iki sütun (Cilt 8+, liste uzadıkça) */
 
+.atl tr.k td, .atl tr.k td:first-child { white-space: normal; }
 :root{--ink:#141414;--red:#b8141f;--line:#ddd}
 html{font-size:18px}@media(max-width:600px){html{font-size:17px}}
 body{margin:0;background:#fff;color:var(--ink);font-family:Gelasio,Georgia,serif;line-height:1.6}
