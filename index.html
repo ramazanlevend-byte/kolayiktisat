@@ -138,7 +138,7 @@ footer{background:var(--black);color:#bdbdbd;font-size:14px;padding:24px 0}
 </main>
 </div>
 <div id="okur">
-<div class="bar"><div class="wrap"><a class="btn ghost" href="#">Kolay İktisat</a><h1 id="baslik"></h1><select id="icind" aria-label="İçindekiler"></select><a class="btn" id="metin" href="#" hidden>Metin<span class="uz"> olarak oku</span></a><span id="sayac"></span><button class="btn ghost" id="once" type="button">Önceki cilt</button><button class="btn ghost" id="sonra" type="button">Sonraki cilt</button></div></div>
+<div class="bar"><div class="wrap"><a class="btn ghost" href="#">Kolay İktisat</a><h1 id="baslik"></h1><select id="icind" aria-label="İçindekiler"></select><a class="btn" id="metin" href="#" hidden>Metin<span class="uz">&nbsp;olarak oku</span></a><span id="sayac"></span><button class="btn ghost" id="once" type="button">Önceki cilt</button><button class="btn ghost" id="sonra" type="button">Sonraki cilt</button></div></div>
 <div class="pages" id="pages"></div>
 <div class="endnav" id="endnav"></div>
 </div>
@@ -151,7 +151,7 @@ const UB=/*UB*/'unite/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=i=>document.getElementById(i);
 const no=v=>v.k==='tek'?'Tek cilt':v.k==='ek'?'Ek':v.k.slice(1);
-const CL=V.filter(v=>v.k!=='tek');
+const CL=V.filter(v=>v.k!=='tek');const SP=5;// şerit başına sayfa (strips2.py ile aynı)
 const cn=v=>v.k==='tek'?'Tek cilt':v.k==='ek'?'Ek kitap':'Cilt '+no(v);
 const un=v=>v.toc.filter(t=>/^Ünite \d+/.test(t.t)).map(t=>+t.t.match(/\d+/)[0]);
 const aralik=v=>{const u=un(v);return u.length?`Ünite ${u[0]}-${u[u.length-1]}`:v.k==='ek'?'Başvuru kitabı':''};
@@ -192,7 +192,7 @@ function oku(k,p){
     for(const t of v.toc){if(t.g!==g){if(g)o+='</optgroup>';g=t.g;o+=`<optgroup label="${esc(g)}">`}o+=`<option value="${t.p}">${esc(t.t)} · s. ${t.p}</option>`}
     $('icind').innerHTML=o+'</optgroup>';
     const kay=n=>{if(!v.m)return[v.k,n,v.n];let b=1;for(const[k,s,c]of v.m){if(n<b+c)return[k,s+n-b,k===v.k?v.o:V.find(x=>x.k===k).n];b+=c}return[v.k,n,v.n]};
-    const a=[];for(let n=1;n<=v.n;n++){const[sk,q,N]=kay(n),j=Math.floor((q-1)/10),c=Math.min(10,N-j*10),r=(q-1)%10;a.push(`<figure id="s${n}" data-n="${n}"><div class="pg" role="img" aria-label="Sayfa ${n}" data-src="k/${esc(sk)}/s${String(j+1).padStart(2,'0')}.webp" style="background-size:100% ${c*100}%;background-position:0 ${c>1?r/(c-1)*100:0}%"></div><figcaption>Sayfa ${n} / ${v.n}</figcaption></figure>`)}
+    const a=[];for(let n=1;n<=v.n;n++){const[sk,q,N]=kay(n),j=Math.floor((q-1)/SP),c=Math.min(SP,N-j*SP),r=(q-1)%SP;a.push(`<figure id="s${n}" data-n="${n}"><div class="pg" role="img" aria-label="Sayfa ${n}" data-src="k/${esc(sk)}/s${String(j+1).padStart(2,'0')}.webp" style="background-size:100% ${c*100}%;background-position:0 ${c>1?r/(c-1)*100:0}%"></div><figcaption>Sayfa ${n} / ${v.n}</figcaption></figure>`)}
     $('pages').innerHTML=a.join('');
     const eski=V[i-1],yeni=V[i+1];
     $('once').disabled=!eski;$('sonra').disabled=!yeni;
