@@ -150,7 +150,7 @@ const UB=/*UB*/'unite/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=i=>document.getElementById(i);
 const no=v=>v.k==='tek'?'Tek cilt':v.k==='ek'?'Ek':v.k.slice(1);
-const CL=V.filter(v=>v.k!=='tek');const SP=5,IMG='';// şerit başına sayfa (strips2.py ile aynı)
+const CL=V.filter(v=>v.k!=='tek');const SP=5,IMG="https://pub-6404d7cfafab4518b875b30adb543f13.r2.dev/";// şerit başına sayfa (strips2.py ile aynı)
 const cn=v=>v.k==='tek'?'Tek cilt':v.k==='ek'?'Ek kitap':'Cilt '+no(v);
 const un=v=>v.toc.filter(t=>/^Ünite \d+/.test(t.t)).map(t=>+t.t.match(/\d+/)[0]);
 const aralik=v=>{const u=un(v);return u.length?`Ünite ${u[0]}-${u[u.length-1]}`:v.k==='ek'?'Başvuru kitabı':''};
