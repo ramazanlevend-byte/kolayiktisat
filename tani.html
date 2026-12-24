@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bağlantı testi</title>
+<style>body{font:20px/1.5 system-ui,sans-serif;margin:20px}li{margin:14px 0}b.ok{color:#1a7f37}b.no{color:#c62828}img{display:none}</style></head><body>
+<h2>Kolay İktisat bağlantı testi</h2><p>Lütfen 15 saniye bekleyip bu ekranın görüntüsünü gönderin.</p><ol id="l"></ol><p id="ua" style="font-size:13px;color:#666"></p>
+<script>
+const R='https://pub-6404d7cfafab4518b875b30adb543f13.r2.dev/';
+const T=[['Sitedeki kapak resmi (kolayiktisat.com)','k/c37/kapak.webp'],['Sitedeki küçük simge','favicon.svg'],['Kitap sayfası (r2.dev, WebP)',R+'k/c37/p001.webp'],['Kitap sayfası (r2.dev, ikinci)',R+'k/c2/p001.webp']];
+const l=document.getElementById('l');document.getElementById('ua').textContent=navigator.userAgent;
+T.forEach(([ad,u])=>{const li=document.createElement('li');li.innerHTML=ad+': <b>bekleniyor…</b>';l.appendChild(li);const b=li.querySelector('b');const t0=Date.now();const im=new Image();const to=setTimeout(()=>{b.className='no';b.textContent='✗ zaman aşımı'},15000);im.onload=()=>{clearTimeout(to);b.className='ok';b.textContent='✓ açıldı ('+im.naturalWidth+'×'+im.naturalHeight+', '+(Date.now()-t0)+' ms)'};im.onerror=()=>{clearTimeout(to);b.className='no';b.textContent='✗ açılamadı'};im.src=u+(u.includes('?')?'&':'?')+'t='+Date.now()});
+fetch(R+'pdf/Kolay_Iktisat_Cilt37_Ozal_Donemi_Iktisat_Politikalari.pdf',{method:'HEAD',mode:'no-cors'}).then(()=>{const li=document.createElement('li');li.innerHTML='PDF sunucusu (r2.dev): <b class="ok">✓ ulaşıldı</b>';l.appendChild(li)}).catch(()=>{const li=document.createElement('li');li.innerHTML='PDF sunucusu (r2.dev): <b class="no">✗ ulaşılamadı</b>';l.appendChild(li)});
+</script></body></html>
