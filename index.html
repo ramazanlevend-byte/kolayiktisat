@@ -179,8 +179,10 @@ function liste(){
   $('liste').innerHTML=h||'<li>Bu aramaya uyan ünite yok.</li>';
   $('bulunan').textContent=q?`${f.length} ünite`:`${U.length} ünite`;
 }
-function yukle(d,k){const src=d.dataset.src+(k?'?r='+k:'');const im=new Image();let bitti=0;const t=setTimeout(()=>{if(!bitti){bitti=1;im.src='';hata(d,k)}},15000);im.onload=()=>{if(bitti)return;bitti=1;clearTimeout(t);d.style.backgroundImage=`url("${src}")`;d.classList.add('ok');d.innerHTML=''};im.onerror=()=>{if(bitti)return;bitti=1;clearTimeout(t);hata(d,k)};im.src=src}
-function hata(d,k){if(k<2){setTimeout(()=>yukle(d,k+1),1200*(k+1));return}const m=$('metin');d.innerHTML=`<div class="yh"><b>Bu sayfanın görüntüsü açılamadı.</b><span>Bağlantınız görüntü sunucusuna ulaşamıyor olabilir.</span><button type="button" class="btn">Yeniden dene</button>${m&&!m.hidden?`<a class="btn" href="${esc(m.href)}">Metin olarak oku</a>`:''}</div>`;d.querySelector('button').onclick=e=>{e.stopPropagation();d.innerHTML='';yukle(d,Date.now()%1000+3)}}
+const IMG2='https://raw.githubusercontent.com/ramazanlevend-byte/kolayiktisat/img/';let YD=0;try{YD=+(localStorage.getItem('ki-img2')||0)>Date.now()-864e5?1:0}catch(e){}
+function kay2(u){const i=u.indexOf('k/');return i>0?IMG2+u.slice(i):u}
+function yukle(d,k){const ana=d.dataset.src,yd=YD||k>=1,src=(yd?kay2(ana):ana)+(k>1?'?r='+k:'');const im=new Image();let bitti=0;const t=setTimeout(()=>{if(!bitti){bitti=1;im.src='';hata(d,k)}},yd?20000:8000);im.onload=()=>{if(bitti)return;bitti=1;clearTimeout(t);d.style.backgroundImage=`url("${src}")`;d.classList.add('ok');d.innerHTML=''};im.onerror=()=>{if(bitti)return;bitti=1;clearTimeout(t);hata(d,k)};im.src=src}
+function hata(d,k){if(k===0&&!YD){YD=1;try{localStorage.setItem('ki-img2',Date.now())}catch(e){}}if(k<3){setTimeout(()=>yukle(d,k+1),k?1200*k:0);return}const m=$('metin');d.innerHTML=`<div class="yh"><b>Bu sayfanın görüntüsü açılamadı.</b><span>İnternet bağlantınızı kontrol edip yeniden deneyin.</span><button type="button" class="btn">Yeniden dene</button>${m&&!m.hidden?`<a class="btn" href="${esc(m.href)}">Metin olarak oku</a>`:''}</div>`;d.querySelector('button').onclick=e=>{e.stopPropagation();d.innerHTML='';yukle(d,1)}}
 function mtn(v,n){let u=0,f=0,s=0;for(const t of v.toc){const m=t.t.match(/^Ünite (\d+)/);if(!m)continue;if(!f)f=+m[1];if(t.p<=n){u=+m[1];s=t.p}}const b=$('metin'),h=UM[u||f];b.hidden=!h;if(h)b.href=UB+h+(u&&n>s?'#'+v.k+'-s'+(n-s):'')}
 function oku(k,p){
   const i=V.findIndex(v=>v.k===k);if(i<0){location.hash='';return}
