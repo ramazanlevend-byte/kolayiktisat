@@ -2,7 +2,8 @@
 
 
 html { font-family: Gelasio,Georgia, serif; font-size: 1.000em; line-height: 1.55; color: #111; }
-body { margin: 0; }
+/* Sağda 1 mm pay: Chrome sayfa kenarına değen kutuların sağ çizgisini kesiyordu (yazı genişliği aynı: 168 mm = 635 px) */
+body { margin: 0 0.32em 0 0; }
 p { margin: 0 0 0.660em 0; text-align: justify; hyphens: auto; }
 h2 { font-size: 1.132em; margin: 1.321em 0 0.566em; break-after: avoid; }
 h3 { font-size: 1.019em; margin: 0.943em 0 0.377em; break-after: avoid; }
@@ -21,10 +22,12 @@ td { border-bottom: 0.5px solid #999; padding: 0.283em 0.472em; vertical-align: 
 .uhead { display: flex; align-items: center; gap: 1.132em; padding-bottom: 0.849em; border-bottom: 1px solid #000; margin-bottom: 0.943em; }
 .unum { width: 4.528em; height: 4.528em; border: 1.6px solid #000; font-size: 2.453em; font-weight: bold; display: flex; align-items: center; justify-content: center; }
 .ukis { font-size: 0.755em; letter-spacing: 0.208em; }
+.uhead > div:last-child { flex: 1; }
+.utit, .usub { text-align: justify; }
 .utit { font-weight: bold; font-size: 1.179em; }
 .usub { font-style: italic; font-size: 0.943em; }
 .open { font-style: italic; }
-.inunit { font-size: 0.849em; border-bottom: 1px solid #000; padding-bottom: 0.660em; margin-bottom: 0.849em; }
+.inunit { text-align: justify; hyphens: auto; font-size: 0.849em; border-bottom: 1px solid #000; padding-bottom: 0.660em; margin-bottom: 0.849em; }
 .outcomes { border: 1px solid #000; padding: 0.660em 1.038em; margin: 0.755em 0 1.132em; font-size: 0.925em; break-inside: avoid; }
 .outcomes b { display: block; margin-bottom: 0.189em; }
 /* boxes */
@@ -44,7 +47,7 @@ td { border-bottom: 0.5px solid #999; padding: 0.283em 0.472em; vertical-align: 
 .kahraman table { margin: 0.283em 0 0.377em; font-size: 0.868em; background: transparent; }
 .kahraman td { border-bottom: 0.5px solid #bbb; padding: 0.189em 0.377em; }
 .kahraman td:first-child { width: 31%; font-weight: bold; }
-.dogum { border-top: 2.5px solid #000; border-bottom: 2.5px solid #000; padding: 0.566em 0.189em; margin: 0.943em 0; break-inside: avoid; }
+.dogum { border: 1px solid #000; border-top-width: 2.5px; border-bottom-width: 2.5px; padding: 0.566em 0.755em; margin: 0.943em 0; break-inside: avoid; }
 .dogum .boxt { font-family: Inter,system-ui; font-size: 0.802em; letter-spacing: 0.189em; }
 .tr { border: 1px solid #000; border-left: 6px solid #000; padding: 0.566em 0.943em; margin: 0.849em 0; break-inside: avoid; }
 .tart { border: 1px solid #000; margin: 0.943em 0; break-inside: avoid; }
