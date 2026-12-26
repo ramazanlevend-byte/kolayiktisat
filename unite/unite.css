@@ -102,11 +102,11 @@ h2.pt { margin-top: 0; border-bottom: 1px solid #000; padding-bottom: 0.377em; l
 .gal p { margin: 0 0 0.189em; }
 .cols2 { column-count: 2; column-gap: 1.509em; } .cols3 { column-count: 3; column-gap: 1.132em; }
 .cols2 h3 { break-after: avoid; font-size: 0.925em; margin: 0.566em 0 0.283em; }
-.bq { font-size: 0.868em; margin: 0 0 0.283em; text-align: left; break-inside: avoid; }
-.gl { font-size: 0.849em; margin: 0 0 0.377em; text-align: left; break-inside: avoid; line-height: 1.4; }
+.bq { font-size: 0.868em; margin: 0 0 0.283em; text-align: justify; break-inside: avoid; }
+.gl { font-size: 0.849em; margin: 0 0 0.377em; text-align: justify; break-inside: avoid; line-height: 1.4; }
 .gu { color: #555; font-size: 0.755em; white-space: nowrap; }
 .gl-l, .dz-l { font-family: Inter,system-ui; font-weight: bold; font-size: 1.038em; margin: 0.566em 0 0.189em; break-after: avoid; }
-.dz { font-size: 0.792em; line-height: 1.35; padding-left: 0.755em; text-indent: -0.755em; break-inside: avoid; }
+.dz { text-align: justify; font-size: 0.792em; line-height: 1.35; padding-left: 0.755em; text-indent: -0.755em; break-inside: avoid; }
 .kay { font-size: 0.849em; padding-left: 1.321em; text-indent: -1.321em; margin-bottom: 0.283em; text-align: left; }
 .atl td:first-child { white-space: nowrap; width: 4.340em; }
 .sinav .boxt, .sinav h4 { break-after: avoid; } .sinav .minis { break-inside: avoid; }
