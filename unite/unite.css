@@ -170,3 +170,4 @@ footer{border-top:1px solid var(--line);font:13px Inter,system-ui;color:#666;pad
 details{margin:0 0 1em}summary{cursor:pointer;font:600 15px Inter,system-ui;color:#8f1018;padding:8px 0}
 .harf{display:flex;flex-wrap:wrap;gap:6px;font:600 15px Inter,system-ui;margin:16px 0}.harf a,.harf b{min-width:36px;padding:8px 6px;text-align:center;border:1px solid #bbb;color:#111;text-decoration:none;box-sizing:border-box}.harf b{background:#111;color:#fff}
 .soz dt{font-weight:700;font-size:1.08em;margin-top:1.2em;scroll-margin-top:74px}.soz dd{margin:.2em 0 0}.soz dd a{font:14px Inter,system-ui;color:var(--red)}
+@media(max-width:900px){.utit,.usub,.ukis,.metin h1,.metin h2,.metin h3,.metin h4,.metin .boxt{text-align:left !important;-webkit-hyphens:manual;hyphens:manual;word-spacing:normal}}
