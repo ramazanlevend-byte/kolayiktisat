@@ -144,7 +144,7 @@ header.top{background:#111;color:#fff;position:sticky;top:0;z-index:20;box-shado
 .metin .fig>div[style]{flex-wrap:wrap}.minis{flex-wrap:wrap;gap:8px}.minis svg{max-width:100%;height:auto}.minis>div{flex:0 1 46%}
 .metin table{display:block;overflow-x:auto;width:auto;max-width:100%}
 .metin h2{font-size:1.3em;margin-top:1.8em}.metin h1{font-size:1.5em}
-.uhead{margin-top:10px}.unum{flex:0 0 auto;height:2.2em !important;width:2.2em !important;font-size:1.6em !important}@media(max-width:600px){.logo{font-size:17px}.kv{font-size:12px;padding:6px 9px}header.top .wrap{min-height:50px}}.utit{font-size:1.6em !important;line-height:1.2}
+.uhead{margin-top:10px}.unum{flex:0 0 auto;height:2.2em !important;width:2.2em !important;font-size:1.6em !important}@media(max-width:600px){.logo{font-size:17px}.kv{font-size:12px;padding:6px 9px}header.top .wrap{min-height:50px}}.utit{font-size:1.6em !important;line-height:1.2}@media(max-width:900px){.utit,.usub,.ukis,.metin h1,.metin h2,.metin h3,.metin h4,.metin .boxt{text-align:left !important;-webkit-hyphens:manual;hyphens:manual;word-spacing:normal}}
 @media(max-width:600px){.zincir{flex-direction:column}.zincir .a{width:auto;transform:rotate(90deg);height:1.2em}.tart .c{flex-direction:column}.tart .c>div+div{border-left:none;border-top:1px solid #000}}
 .sb{display:block;scroll-margin-top:70px}
 .updf{margin:2em 0 .5em;padding:18px;border:1px solid var(--line);border-left:5px solid var(--red);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font:14px Inter,system-ui;color:#555}.updf .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 16px Inter,system-ui;padding:12px 18px;text-align:center}
@@ -170,4 +170,3 @@ footer{border-top:1px solid var(--line);font:13px Inter,system-ui;color:#666;pad
 details{margin:0 0 1em}summary{cursor:pointer;font:600 15px Inter,system-ui;color:#8f1018;padding:8px 0}
 .harf{display:flex;flex-wrap:wrap;gap:6px;font:600 15px Inter,system-ui;margin:16px 0}.harf a,.harf b{min-width:36px;padding:8px 6px;text-align:center;border:1px solid #bbb;color:#111;text-decoration:none;box-sizing:border-box}.harf b{background:#111;color:#fff}
 .soz dt{font-weight:700;font-size:1.08em;margin-top:1.2em;scroll-margin-top:74px}.soz dd{margin:.2em 0 0}.soz dd a{font:14px Inter,system-ui;color:var(--red)}
-@media(max-width:900px){.utit,.usub,.ukis,.metin h1,.metin h2,.metin h3,.metin h4,.metin .boxt{text-align:left !important;-webkit-hyphens:manual;hyphens:manual;word-spacing:normal}}
